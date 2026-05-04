@@ -4,12 +4,38 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Portfolio.css';
 
 const projects = [
-  { id: 1, name: "Neon Nights", client: "Red Bull", service: "Video Production", img: "/assets/project-1.jpg" },
-  { id: 2, name: "Desert Bloom", client: "Oud Milano", service: "Photoshoot", img: "/assets/project-2.jpg" },
-  { id: 3, name: "Future Forward", client: "Audi Middle East", service: "CGI & Branding", img: "/assets/project-3.jpg" },
-  { id: 4, name: "The Pulse", client: "Dubai Tourism", service: "Social Strategy", img: "/assets/project-1.jpg" },
-  { id: 5, name: "Urban Legends", client: "Nike", service: "Video Production", img: "/assets/project-2.jpg" },
-  { id: 6, name: "Golden Hour", client: "Emaar", service: "Photoshoot", img: "/assets/project-3.jpg" }
+  {
+    id: 1,
+    title: "PRODUCTION",
+    subtitle: "Commercial / Ad Campaigns / Event Coverage",
+    description: "Bringing brands to life through visual and auditory storytelling, crafted with intention.",
+    image: "/assets/production.jpg",
+    category: "VIDEO"
+  },
+  {
+    id: 2,
+    title: "BRANDING",
+    subtitle: "Content Strategy / Brand Identity / SM Branding",
+    description: "Shaping the foundation of a brand, its identity, positioning, and the story it carries.",
+    image: "/assets/branding.jpg",
+    category: "STRATEGY"
+  },
+  {
+    id: 3,
+    title: "SOCIAL MEDIA",
+    subtitle: "SM Management / SM Strategy / Content",
+    description: "Building relevance and connection through consistent, on-brand content.",
+    image: "/assets/social-media.jpg",
+    category: "SOCIAL"
+  },
+  {
+    id: 4,
+    title: "WHO WE ARE",
+    subtitle: "Brand Storytelling",
+    description: "Every brand holds a story. We uncover it and bring it to light with clarity and intention.",
+    image: "/assets/who-we-are.jpg",
+    category: "AGENCY"
+  }
 ];
 
 const Portfolio: React.FC = () => {
@@ -105,7 +131,7 @@ const Portfolio: React.FC = () => {
     <section className="section portfolio-section" ref={sectionRef}>
       <div className="portfolio-header">
         <div className="text-mono">[SELECTED WORK]</div>
-        <div className="text-mono marigold-text">{String(Math.min(activeSlide, 6)).padStart(2, '0')} / 06</div>
+        <div className="text-mono marigold-text">{String(Math.min(activeSlide, 4)).padStart(2, '0')} / 04</div>
       </div>
       
       <div className="portfolio-scroll-container" ref={scrollContainerRef}>
@@ -123,15 +149,16 @@ const Portfolio: React.FC = () => {
               <div className="project-card-inner">
                 {/* Simulated 3D Plane */}
                 <div className="project-image-placeholder">
-                  <img src={project.img} alt={project.name} />
+                  <img src={project.image} alt={project.title} />
                   <div className="card-accent-corner"></div>
                 </div>
                 
                 <div className="project-info">
-                  <div className="project-name">{project.name}</div>
+                  <div className="project-name">{project.title}</div>
                   <div className="project-meta text-mono">
-                    {project.client} · {project.service}
+                    {project.subtitle} · {project.category}
                   </div>
+                  <div className="project-description">{project.description}</div>
                 </div>
               </div>
             </div>
@@ -141,7 +168,7 @@ const Portfolio: React.FC = () => {
         {/* Final CTA Card */}
         <div 
           className="project-card-wrapper cta-card-wrapper" 
-          ref={el => cardsRef.current[6] = el}
+          ref={el => cardsRef.current[4] = el}
         >
           <div className="cta-card hoverable">
             <h2 className="heading-large">YOUR BRAND.<br/>NEXT. →</h2>

@@ -45,10 +45,7 @@ const Hero: React.FC = () => {
           <h1 className="heading-massive reveal-text">STORYTELLING</h1>
         </div>
         <div className="overflow-hidden">
-          <h1 className="heading-massive reveal-text">FOR YOUR</h1>
-        </div>
-        <div className="overflow-hidden">
-          <h1 className="heading-massive reveal-text brand-italic">Brand.</h1>
+          <h1 className="heading-massive reveal-text">FOR YOUR <span className="marigold-text">Brand.</span></h1>
         </div>
       </div>
 

@@ -1,38 +1,111 @@
 .footer-section {
-  background-color: #111111;
   padding: 0;
+  background-color: var(--color-piano-black);
   position: relative;
   z-index: 10;
+  overflow: hidden;
 }
 
-.footer-line {
-  width: 100%;
-  height: 1px;
-  background-color: var(--color-marigold);
-  opacity: 0.5;
+.footer-ticker {
+  display: flex;
+  white-space: nowrap;
+  padding: 4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
 }
 
-.footer-content {
+.ticker-content {
+  display: flex;
+  align-items: center;
+}
+
+.ticker-item {
+  font-size: 8vw;
+  font-family: var(--font-display);
+  font-weight: 900;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: transparent;
+  padding: 0 2rem;
+  transition: -webkit-text-stroke 0.5s ease;
+}
+
+.ticker-item:hover {
+  -webkit-text-stroke: 1px var(--color-marigold);
+}
+
+.footer-main {
+  padding: 8rem 4rem;
   display: flex;
   justify-content: space-between;
-  padding: 2rem 4rem;
-  color: var(--color-taupe-grey);
+  align-items: flex-end;
 }
 
-.footer-right {
-  display: flex;
-  gap: 1rem;
+.footer-title {
+  margin-bottom: 1rem;
+  line-height: 0.8;
 }
 
-.footer-right a:hover {
+.footer-tagline {
   color: var(--color-marigold);
 }
 
-@media (max-width: 768px) {
-  .footer-content {
+.footer-links-container {
+  display: flex;
+  gap: 8rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.col-title {
+  color: var(--color-taupe-grey);
+  margin-bottom: 1.5rem;
+}
+
+.footer-col a {
+  font-size: 1.2rem;
+  color: var(--color-white-smoke);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: var(--color-marigold);
+}
+
+.footer-bottom {
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-taupe-grey);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 1024px) {
+  .footer-main {
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+  .footer-links-container {
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-main {
+    padding: 4rem 2rem;
+  }
+  .footer-bottom {
     padding: 2rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .ticker-item {
+    font-size: 15vw;
   }
 }

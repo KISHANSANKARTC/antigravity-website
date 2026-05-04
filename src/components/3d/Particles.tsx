@@ -59,9 +59,10 @@ const Particles: React.FC<{ scrollY: number }> = ({ scrollY }) => {
           void main() {
             vec4 modelPosition = modelMatrix * vec4(position, 1.0);
             
-            // Add some wave-like motion
-            modelPosition.y += sin(modelPosition.x * 2.0 + uTime) * 0.2;
-            modelPosition.x += cos(modelPosition.y * 2.0 + uTime) * 0.2;
+            // Rising bubble motion
+            float speed = 0.5 + fract(sin(position.x * 100.0) * 100.0) * 1.5;
+            modelPosition.y += mod(uTime * speed, 20.0) - 10.0;
+            modelPosition.x += sin(modelPosition.y * 0.5 + uTime) * 0.2;
             
             vec4 viewPosition = viewMatrix * modelPosition;
             vec4 projectedPosition = projectionMatrix * viewPosition;

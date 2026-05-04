@@ -95,6 +95,11 @@ const Philosophy: React.FC = () => {
           <p className="phil-body">
             Digital Marketing Squad goes beyond campaigns. We are the storytellers behind the brands that define culture across the Middle East.
           </p>
+          <div className="phil-image-gallery">
+             <div className="phil-img hoverable"><img src="/assets/phil-1.jpg" alt="Phil 1" /></div>
+             <div className="phil-img hoverable"><img src="/assets/phil-2.jpg" alt="Phil 2" /></div>
+             <div className="phil-img hoverable"><img src="/assets/phil-3.jpg" alt="Phil 3" /></div>
+          </div>
         </div>
       </div>
       
