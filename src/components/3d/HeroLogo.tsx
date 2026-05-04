@@ -17,7 +17,8 @@ const HeroLogo: React.FC<{ scrollY: number }> = ({ scrollY }) => {
   const shaderUniforms = useMemo(() => ({
     uTime: { value: 0 },
     uTexture: { value: texture },
-    uProgress: { value: 0 }
+    uProgress: { value: 0 },
+    uOpacity: { value: 1.0 }
   }), [texture]);
 
   useFrame((state) => {
@@ -26,6 +27,9 @@ const HeroLogo: React.FC<{ scrollY: number }> = ({ scrollY }) => {
     const material = meshRef.current.material as THREE.ShaderMaterial;
     material.uniforms.uTime.value = state.clock.elapsedTime;
     material.uniforms.uProgress.value = progress;
+    
+    // Fade out as it reaches the end of the scroll
+    material.uniforms.uOpacity.value = 1.0 - Math.min(Math.max((progress - 0.4) * 2, 0), 1);
 
     // Movement
     meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.4) * 0.05;
@@ -72,6 +76,7 @@ const HeroLogo: React.FC<{ scrollY: number }> = ({ scrollY }) => {
             uniform sampler2D uTexture;
             uniform float uTime;
             uniform float uProgress;
+            uniform float uOpacity;
             varying vec2 vUv;
             
             void main() {
@@ -81,7 +86,7 @@ const HeroLogo: React.FC<{ scrollY: number }> = ({ scrollY }) => {
               vec4 g = texture2D(uTexture, vUv);
               vec4 b = texture2D(uTexture, vUv - vec2(shift, 0.0));
               
-              vec4 color = vec4(r.r, g.g, b.b, g.a);
+              vec4 color = vec4(r.r, g.g, b.b, g.a * uOpacity);
               
               // Neon glow based on time
               float glow = sin(uTime * 2.0) * 0.1 + 0.9;

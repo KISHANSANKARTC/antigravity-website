@@ -19,29 +19,30 @@ const Stats: React.FC = () => {
       const counter = { val: 0 };
       gsap.to(counter, {
         val: endValue,
-        duration: 2,
-        ease: "power2.out",
+        duration: 3, // Slower for more impact
+        ease: "power3.out",
         scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
+          trigger: element, // Use the element itself as trigger
+          start: "top 85%",
+          toggleActions: "play none none reverse"
         },
         onUpdate: () => {
           let displayVal = counter.val;
-          if (endValue >= 1000) {
-            displayVal = +(displayVal / 1000).toFixed(1);
+          if (endValue >= 1000 && endValue < 1000000) {
+             // For things like 18.5K
+             element.innerText = `${prefix}${(displayVal / 1000).toFixed(1)}K`;
           } else {
-            displayVal = Math.round(displayVal);
+            element.innerText = `${prefix}${Math.round(displayVal)}${suffix}`;
           }
-          element.innerText = `${prefix}${displayVal}${suffix}`;
         }
       });
     };
 
-    animateNumber(num1Ref.current, 350, '', '+');
-    animateNumber(num2Ref.current, 18500, '', 'K');
+    animateNumber(num1Ref.current, 500, '', '+');
+    animateNumber(num2Ref.current, 10000000, '', '+'); // 10M+
     animateNumber(num3Ref.current, 4, '', '');
     
-    // We don't animate the countries text block, just fade it in
+    // Fade in text block
     gsap.fromTo(num4Ref.current, 
       { opacity: 0, y: 50 },
       { 
@@ -54,27 +55,59 @@ const Stats: React.FC = () => {
 
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!sectionRef.current) return;
+    const { clientX, clientY } = e;
+    const { innerWidth, innerHeight } = window;
+    const x = (clientX / innerWidth - 0.5) * 20;
+    const y = (clientY / innerHeight - 0.5) * 20;
+    
+    gsap.to('.stats-grid', {
+      rotateY: x,
+      rotateX: -y,
+      duration: 1,
+      ease: "power2.out"
+    });
+  };
+
+  const handleMouseLeave = () => {
+    gsap.to('.stats-grid', {
+      rotateY: 0,
+      rotateX: 0,
+      duration: 1.5,
+      ease: "power3.out"
+    });
+  };
+
   return (
-    <section className="section stats-section" ref={sectionRef}>
-      <div className="stats-grid">
+    <section 
+      className="section stats-section" 
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="stats-grid-wrapper">
+        <div className="stats-grid">
         <div className="stat-block stat-1">
           <div className="stat-number heading-massive" ref={num1Ref}>0</div>
-          <div className="stat-label text-mono">Campaigns Delivered</div>
+          <div className="stat-label text-mono">CAMPAIGNS DELIVERED</div>
         </div>
         
         <div className="stat-block stat-2">
           <div className="stat-number heading-massive" ref={num2Ref}>0</div>
-          <div className="stat-label text-mono">Social Followers</div>
+          <div className="stat-label text-mono">SOCIAL FOLLOWERS</div>
         </div>
         
         <div className="stat-block stat-3">
           <div className="stat-number heading-massive" ref={num3Ref}>0</div>
-          <div className="stat-label text-mono">Countries</div>
+          <div className="stat-label text-mono">COUNTRIES</div>
         </div>
         
         <div className="stat-block stat-4 text-mono" ref={num4Ref}>
+          <div className="locations-title marigold-text">LOCATIONS</div>
           UAE · KSA<br/>
-          Iraq · Qatar
+          IRAQ · QATAR
+        </div>
         </div>
       </div>
     </section>
