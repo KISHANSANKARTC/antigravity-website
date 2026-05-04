@@ -1,0 +1,156 @@
+.portfolio-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 4rem 4rem 0 4rem;
+  z-index: 10;
+}
+
+.portfolio-scroll-container {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  padding-left: 20vw; /* initial offset */
+  align-items: center;
+  perspective: 1500px;
+}
+
+.project-card-wrapper {
+  width: 500px;
+  height: 700px;
+  margin-right: 5rem;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.project-card {
+  width: 100%;
+  height: 100%;
+  cursor: none;
+  perspective: 1000px;
+}
+
+.project-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: border 0.3s;
+}
+
+.project-card:hover .project-card-inner {
+  /* This pseudo-element creates the clip-path border animation */
+  box-shadow: 0 0 0 1px var(--color-marigold);
+}
+
+.project-image-placeholder {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-english-walnut);
+}
+
+.project-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%) contrast(1.1) sepia(20%) hue-rotate(-20deg);
+  transition: transform 0.5s, filter 0.5s;
+}
+
+.project-card:hover .project-image-placeholder img {
+  transform: scale(1.05);
+  filter: grayscale(0%) contrast(1.2);
+}
+
+.card-accent-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-marigold);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  z-index: 2;
+}
+
+.project-info {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.project-meta {
+  color: var(--color-taupe-grey);
+}
+
+/* Final CTA Card */
+.cta-card-wrapper {
+  width: 800px;
+  padding-right: 20vw;
+}
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.cta-card h2 {
+  transition: color 0.3s;
+}
+
+.cta-card:hover h2 {
+  color: var(--color-marigold);
+}
+
+@media (max-width: 1024px) {
+  .project-card-wrapper {
+    width: 400px;
+    height: 560px;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-section {
+    height: auto;
+    overflow: visible;
+  }
+  .portfolio-scroll-container {
+    flex-direction: column;
+    width: 100%;
+    padding: 2rem;
+    height: auto;
+  }
+  .project-card-wrapper {
+    width: 100%;
+    height: 60vh;
+    margin-right: 0;
+    margin-bottom: 6rem;
+  }
+  .cta-card-wrapper {
+    width: 100%;
+    padding-right: 0;
+  }
+}

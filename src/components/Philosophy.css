@@ -1,0 +1,66 @@
+.philosophy-section {
+  padding: 8rem 4rem 4rem 4rem;
+  background-color: var(--color-english-walnut); /* Behind canvas if canvas is transparent */
+}
+
+.phil-top {
+  margin-bottom: 4rem;
+}
+
+.phil-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-grow: 1;
+  position: relative;
+  z-index: 2; /* above the canvas fog */
+}
+
+.phil-left {
+  width: 60%;
+}
+
+.phil-line {
+  clip-path: inset(0 100% 0 0); /* will be animated to 0 0 0 0 */
+  line-height: 0.95;
+  margin-bottom: 0.1em;
+}
+
+.phil-right {
+  width: 35%;
+  align-self: flex-end;
+  margin-bottom: 2rem;
+}
+
+.phil-body {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--color-white-smoke);
+}
+
+.phil-bottom {
+  margin-top: auto;
+  display: flex;
+  gap: 2rem;
+  padding-top: 4rem;
+}
+
+@media (max-width: 1024px) {
+  .phil-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+  .phil-left, .phil-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .philosophy-section {
+    padding: 6rem 2rem 2rem 2rem;
+  }
+  .phil-body {
+    font-size: 1.25rem;
+  }
+}
