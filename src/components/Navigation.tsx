@@ -1,40 +1,56 @@
 import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { Link, useLocation } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Navigation.css';
 
 const Navigation: React.FC = () => {
   const navRef = useRef<HTMLElement>(null);
+  const location = useLocation();
 
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
 
-    ScrollTrigger.create({
-      start: 'top -50',
+    // Refresh ScrollTrigger for the new page
+    ScrollTrigger.refresh();
+
+    const st = ScrollTrigger.create({
+      start: 'top -100', // Trigger after 100px of scroll
       end: 99999,
-      toggleClass: {className: 'nav-scrolled', targets: nav}
+      toggleClass: { className: 'nav-visible', targets: nav }
     });
-  }, []);
+
+    // Detect light sections to change text color across the UI
+    const lightSections = document.querySelectorAll('.light-section');
+    const sectionTriggers: ScrollTrigger[] = [];
+    
+    lightSections.forEach((section) => {
+      const trigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top 50px',
+        end: 'bottom 50px',
+        onEnter: () => document.body.classList.add('light-mode'),
+        onLeave: () => document.body.classList.remove('light-mode'),
+        onEnterBack: () => document.body.classList.add('light-mode'),
+        onLeaveBack: () => document.body.classList.remove('light-mode'),
+      });
+      sectionTriggers.push(trigger);
+    });
+
+    return () => {
+      st.kill();
+      sectionTriggers.forEach(t => t.kill());
+      document.body.classList.remove('light-mode');
+    };
+  }, [location.pathname]); // Re-run on every route change
 
   return (
-    <nav ref={navRef} className="navigation">
-      <div className="nav-left">
-        <a href="#hero" className="logo">
-          <svg viewBox="0 0 100 100" className="logo-svg">
-            {/* The V-notch M custom shape placeholder */}
-            <path d="M10,90 L10,10 L30,10 L50,50 L70,10 L90,10 L90,90 L70,90 L70,40 L50,80 L30,40 L30,90 Z" fill="currentColor"/>
-          </svg>
-          <span>DMS</span>
-        </a>
-      </div>
-      <div className="nav-right text-mono">
-        <a href="#work" className="nav-link hoverable">WORK</a>
-        <span className="dot">·</span>
-        <a href="#services" className="nav-link hoverable">SERVICES</a>
-        <span className="dot">·</span>
-        <a href="#contact" className="nav-link hoverable">CONTACT</a>
-      </div>
+    <nav ref={navRef} className="main-navigation">
+      <Link to="/about"       className="nav-item">About</Link>
+      <Link to="/services"    className="nav-item">Services</Link>
+      <Link to="/methodology" className="nav-item">Methodology</Link>
+      <Link to="/jobs"        className="nav-item">Jobs</Link>
+      <Link to="/contact"     className="nav-item nav-item-cta">Contact</Link>
     </nav>
   );
 };

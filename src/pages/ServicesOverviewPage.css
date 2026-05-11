@@ -1,0 +1,185 @@
+.services-overview-page {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 180px; /* Offset for large logo */
+  padding-bottom: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.services-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+/* Hero / Intro */
+.services-hero {
+  margin-bottom: 8rem;
+  max-width: 900px;
+}
+
+.services-eyebrow {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 0.4em;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+
+.services-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 950;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+}
+
+.services-lede {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: var(--color-off-white);
+  opacity: 0.8;
+  max-width: 800px;
+}
+
+/* Card Grid */
+.services-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.service-summary-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-summary-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-marigold);
+  transform: translateY(-10px);
+}
+
+.service-summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(247, 188, 8, 0.1), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.service-summary-card:hover::before {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-id {
+  font-size: 0.9rem;
+  color: var(--color-marigold);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.card-arrow {
+  font-size: 1.5rem;
+  color: var(--color-marigold);
+  transition: transform 0.4s ease;
+}
+
+.service-summary-card:hover .card-arrow {
+  transform: translate(5px, -5px);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.card-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-off-white);
+  opacity: 0.6;
+  margin-bottom: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.card-footer {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+  color: var(--color-marigold);
+  margin-top: 3rem;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.service-summary-card:hover .card-footer {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Special sizing for odd number of cards if desired, 
+   but 3 columns works well for 7 (3-3-1 or 3-2-2) */
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .services-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .services-container {
+    padding: 0 1.5rem;
+  }
+  .services-hero {
+    margin-bottom: 5rem;
+  }
+  .services-h1 {
+    font-size: 3.5rem;
+  }
+  .services-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .service-summary-card {
+    padding: 2.5rem 2rem;
+    min-height: auto;
+  }
+}

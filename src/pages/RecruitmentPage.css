@@ -1,0 +1,145 @@
+.recruitment-page {
+  width: 100%;
+  color: var(--color-text);
+  padding-top: 100px; /* Space for header */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+section {
+  padding: 100px 0;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heading-huge {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.recruitment-hero {
+  min-height: 90vh;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  max-width: 600px;
+  opacity: 0.7;
+}
+
+.recruitment-intro h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  max-width: 900px;
+}
+
+.recruitment-intro p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  opacity: 0.8;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-marigold);
+  transform: translateY(-10px);
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-marigold);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.why-item {
+  padding: 30px;
+  border-left: 2px solid var(--color-marigold);
+  background: rgba(188, 155, 68, 0.03);
+}
+
+.why-item span {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.outsourcing-list {
+  list-style: none;
+  margin-top: 30px;
+}
+
+.outsourcing-list li {
+  font-size: 1.5rem;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.outsourcing-list li::before {
+  content: '→';
+  margin-right: 20px;
+  color: var(--color-marigold);
+}
+
+.recruitment-cta {
+  text-align: center;
+}
+
+.cta-button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 20px 50px;
+  background: var(--color-marigold);
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(188, 155, 68, 0.3);
+}
+
+@media (max-width: 768px) {
+  .heading-huge {
+    font-size: 3rem;
+  }
+  .container {
+    padding: 0 20px;
+  }
+}

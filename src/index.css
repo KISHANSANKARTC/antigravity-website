@@ -3,8 +3,11 @@
 
 :root {
   --color-piano-black: #191919;
-  --color-marigold: #f7bc08;
+  --color-marigold: #DC143C; /* Deep Crimson */
   --color-white-smoke: #efe3d0;
+  --color-slate-gray: #4A5568;
+  --color-off-white: #F5F5F5;
+  --color-warm-sand: #D8CFC4;
   --color-english-walnut: #422e26;
   --color-taupe-grey: #8e8e8e;
   --color-warm-yellow: #fff0a9;
@@ -27,7 +30,7 @@ html, body {
   width: 100%;
   min-height: 100vh;
   background-color: transparent;
-  color: var(--color-white-smoke);
+  color: var(--color-off-white);
   font-family: var(--font-display);
   overflow-x: hidden;
   cursor: none; /* Custom cursor */
@@ -107,7 +110,7 @@ button {
   left: 0;
   width: 12px;
   height: 12px;
-  background-color: rgba(247, 188, 8, 0.3);
+  background-color: rgba(220, 20, 60, 0.3);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
@@ -151,4 +154,98 @@ html.lenis, html.lenis body {
   height: 100vh;
   z-index: -1;
   pointer-events: none;
+}
+/* Button Styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 2.5rem;
+  background: var(--color-marigold);
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transition: left 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.btn-primary:hover {
+  color: #000;
+  transform: translateY(-5px);
+}
+
+.btn-primary:hover::before {
+  left: 0;
+}
+
+.btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* Section Watermark */
+.section-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.08; /* Slightly more dominant */
+  pointer-events: none;
+  z-index: 0;
+  width: 180vw; /* Enormous size */
+  max-width: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.section-watermark img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Page Transition Effects */
+.page-section {
+  position: relative;
+  min-height: 100vh;
+  z-index: 1;
+  background: var(--color-piano-black);
+}
+
+.reveal-img-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.reveal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+  transition: transform 1.5s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.reveal-img-container.in-view .reveal-img {
+  transform: scale(1);
 }

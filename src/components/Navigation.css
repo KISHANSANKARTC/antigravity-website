@@ -1,64 +1,118 @@
-.navigation {
+.main-navigation {
   position: fixed;
   top: 0;
-  left: 0;
-  width: 100%;
-  padding: 2rem 4rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 100;
-  transition: all 0.4s ease;
-}
-
-.nav-scrolled {
-  background-color: rgba(25, 25, 25, 0.8);
-  backdrop-filter: blur(12px);
-  padding: 1.5rem 4rem;
-}
-
-.nav-left .logo {
+  right: 0;
+  height: 100px;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  padding: 0 4rem;
+  gap: 2rem;
+  z-index: 1001;
+  pointer-events: none;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s, color 0.4s;
+}
+
+.nav-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Dark mode for white backgrounds */
+body.light-mode .main-navigation .nav-item {
+  color: #000;
+}
+
+body.light-mode .main-navigation .nav-item:hover {
+  color: var(--color-marigold);
+}
+
+body.light-mode .main-navigation .nav-item-cta {
+  background: #000;
+  color: #fff !important;
+}
+
+body.light-mode .main-navigation .nav-item-cta:hover {
+  background: var(--color-marigold);
+  color: #000 !important;
+}
+
+.nav-item {
+  color: var(--color-off-white);
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-}
-
-.logo-svg {
-  width: 30px;
-  height: 30px;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  opacity: 0.8;
   position: relative;
-  transition: color 0.3s;
 }
 
-.nav-link:hover {
+.nav-item:hover {
+  opacity: 1;
   color: var(--color-marigold);
 }
 
-.dot {
-  color: var(--color-marigold);
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-marigold);
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+.nav-item-cta {
+  background: var(--color-marigold);
+  color: #000 !important;
+  padding: 0.8rem 1.8rem;
+  border-radius: 4px;
+  font-weight: 800;
+  opacity: 1 !important;
+}
+
+.nav-item-cta:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.nav-item-cta::after {
+  display: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 1024px) {
+  .main-navigation {
+    padding: 0 2rem;
+    gap: 1.2rem;
+  }
+  .nav-item {
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 768px) {
-  .navigation {
-    padding: 1.5rem 2rem;
+  .main-navigation {
+    height: 70px;
+    padding: 0 1rem;
+    gap: 0.8rem;
   }
-  .nav-scrolled {
-    padding: 1rem 2rem;
+  .nav-item {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
   }
-  .nav-right {
-    display: none; /* In a real app we'd add a hamburger menu */
+  .nav-item-cta {
+    padding: 0.5rem 1rem;
   }
 }

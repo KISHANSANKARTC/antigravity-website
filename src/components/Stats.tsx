@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionWatermark from './SectionWatermark';
+import SectionEyebrow from './SectionEyebrow';
 import './Stats.css';
+
 
 const Stats: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -28,9 +30,10 @@ const Stats: React.FC = () => {
         },
         onUpdate: () => {
           let displayVal = counter.val;
-          if (endValue >= 1000 && endValue < 1000000) {
-             // For things like 18.5K
-             element.innerText = `${prefix}${(displayVal / 1000).toFixed(1)}K`;
+          if (endValue >= 1000000) {
+            element.innerText = `${prefix}${(displayVal / 1000000).toFixed(1)}M${suffix}`;
+          } else if (endValue >= 1000) {
+            element.innerText = `${prefix}${(displayVal / 1000).toFixed(0)}K${suffix}`;
           } else {
             element.innerText = `${prefix}${Math.round(displayVal)}${suffix}`;
           }
@@ -38,20 +41,10 @@ const Stats: React.FC = () => {
       });
     };
 
-    animateNumber(num1Ref.current, 500, '', '+');
-    animateNumber(num2Ref.current, 10000000, '', '+'); // 10M+
-    animateNumber(num3Ref.current, 4, '', '');
-    
-    // Fade in text block
-    gsap.fromTo(num4Ref.current, 
-      { opacity: 0, y: 50 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 1, 
-        scrollTrigger: { trigger: sectionRef.current, start: "top 75%" } 
-      }
-    );
+    animateNumber(num1Ref.current, 110, '', '+');
+    animateNumber(num2Ref.current, 2600, '', '+');
+    animateNumber(num3Ref.current, 120000, '', '+');
+    animateNumber(num4Ref.current, 100, '', '+');
 
   }, []);
 
@@ -81,7 +74,7 @@ const Stats: React.FC = () => {
 
   return (
     <section 
-      className="section stats-section" 
+      className="section stats-section page-section" 
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -90,28 +83,29 @@ const Stats: React.FC = () => {
         <div className="stats-grid">
         <div className="stat-block stat-1">
           <div className="stat-number heading-massive" ref={num1Ref}>0</div>
-          <div className="stat-label text-mono">CAMPAIGNS DELIVERED</div>
+          <div className="stat-label text-mono">CLIENTS TRUST OUR SERVICES</div>
         </div>
         
         <div className="stat-block stat-2">
           <div className="stat-number heading-massive" ref={num2Ref}>0</div>
-          <div className="stat-label text-mono">SOCIAL FOLLOWERS</div>
+          <div className="stat-label text-mono">SUCCESSFUL RESOURCES ONBOARDED</div>
         </div>
         
         <div className="stat-block stat-3">
           <div className="stat-number heading-massive" ref={num3Ref}>0</div>
-          <div className="stat-label text-mono">COUNTRIES</div>
+          <div className="stat-label text-mono">HOURS OF MANPOWER SAVED</div>
         </div>
         
-        <div className="stat-block stat-4 text-mono" ref={num4Ref}>
-          <div className="locations-title marigold-text">LOCATIONS</div>
-          UAE · KSA<br/>
-          IRAQ · QATAR
+        <div className="stat-block stat-4">
+          <div className="stat-number heading-massive" ref={num4Ref}>0</div>
+          <div className="stat-label text-mono">YEARS OF COMBINED EXPERTISE</div>
         </div>
         </div>
+      </div>
       </div>
     </section>
   );
 };
+
 
 export default Stats;

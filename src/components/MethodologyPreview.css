@@ -1,0 +1,51 @@
+
+.methodology-preview-section {
+  padding: 10rem 0;
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.methodology-preview-section .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.meth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+}
+
+.meth-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 950;
+  line-height: 0.95;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.meth-body {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #aaa;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+.meth-image-container {
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+}
+
+
+.meth-link:hover {
+  gap: 1.5rem;
+}
+
+.link-arrow {
+  transition: transform 0.3s ease;
+}

@@ -1,0 +1,81 @@
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: revealEyebrow 0.8s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+
+.eyebrow-logo-simple {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eyebrow-logo-simple img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+
+/* Large Variant for Services Section */
+.eyebrow-large {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.eyebrow-large .eyebrow-logo-simple {
+  width: 120px; /* Very big */
+  height: 120px;
+  perspective: 1000px;
+}
+
+.eyebrow-large .eyebrow-logo-simple img {
+  animation: logoFloat3D 6s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+}
+
+@keyframes logoFloat3D {
+  0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
+  25% { transform: translateY(-20px) rotateX(10deg) rotateY(10deg); }
+  50% { transform: translateY(0) rotateX(0) rotateY(20deg); }
+  75% { transform: translateY(-10px) rotateX(-10deg) rotateY(10deg); }
+}
+
+.eyebrow-text {
+
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--marigold);
+  text-transform: uppercase;
+}
+
+@keyframes revealEyebrow {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(10px, 9999px, 15px, 0); transform: translate(-2px, -1px); }
+  20% { clip: rect(30px, 9999px, 35px, 0); transform: translate(2px, 1px); }
+  40% { clip: rect(5px, 9999px, 10px, 0); transform: translate(-1px, 2px); }
+  60% { clip: rect(25px, 9999px, 30px, 0); transform: translate(1px, -2px); }
+  80% { clip: rect(15px, 9999px, 20px, 0); transform: translate(-2px, 1px); }
+  100% { clip: rect(0, 9999px, 5px, 0); transform: translate(2px, -1px); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(5px, 9999px, 10px, 0); transform: translate(2px, 1px); }
+  25% { clip: rect(20px, 9999px, 25px, 0); transform: translate(-2px, -1px); }
+  50% { clip: rect(35px, 9999px, 40px, 0); transform: translate(1px, 2px); }
+  75% { clip: rect(10px, 9999px, 15px, 0); transform: translate(-1px, -2px); }
+  100% { clip: rect(25px, 9999px, 30px, 0); transform: translate(2px, 1px); }
+}

@@ -1,0 +1,49 @@
+.logo-scroll-section {
+  position: relative;
+  height: 60vh; /* Taller to fit much bigger drone */
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+  perspective: 1200px;
+}
+
+.scroll-logo-container {
+  position: absolute;
+  left: 0;
+  height: 450px; /* Massively bigger drone */
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.scrolling-logo {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); /* Pure black shadow, no yellow */
+  object-fit: contain;
+  transform-style: preserve-3d;
+}
+
+.scroll-track {
+  position: absolute;
+  bottom: 20%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .logo-scroll-section {
+    height: 40vh;
+  }
+  .scroll-logo-container {
+    height: 250px;
+  }
+}

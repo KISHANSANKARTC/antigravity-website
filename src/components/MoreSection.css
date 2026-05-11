@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════
+   MORE SECTION
+   ═══════════════════════════════════════════ */
+
+.more-section-container {
+  height: 100vh;
+  width: 100%;
+  background: #000; /* Match typical dark theme */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  perspective: 1200px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.more-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: translateX(5vw); /* Shift right initially to center the M O R E */
+}
+
+.more-item {
+  display: flex;
+  align-items: center;
+  font-size: clamp(4rem, 10vw, 10rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform-style: preserve-3d;
+}
+
+.more-letter {
+  color: #fff;
+  display: inline-block;
+  background: linear-gradient(135deg, #fff 0%, #888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.more-text {
+  color: #555;
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 6rem);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  display: inline-block;
+  padding-left: 0;
+  vertical-align: middle;
+}

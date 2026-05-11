@@ -1,80 +1,275 @@
-.services-section {
-  perspective: 2000px;
-}
+/* ═══════════════════════════════════════════════
+   SERVICES – Scroll-driven cinematic layout
+   ═══════════════════════════════════════════════ */
 
-.services-container {
+/* ── Tall scroll canvas ── */
+.services-scroll-container {
   position: relative;
   width: 100%;
+}
+
+/* ── Sticky wrapper – pins for entire scroll distance ── */
+.services-sticky {
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  overflow: hidden;
+  background: var(--color-piano-black);
+  z-index: 10;
+}
+
+/* ════════════════════════════════
+   LEFT PANEL
+   ════════════════════════════════ */
+.svc-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.4rem;
+  padding: 0 6% 0 7%;
+  z-index: 2;
+  background: var(--color-piano-black);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.svc-main-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 950;
+  line-height: 0.95;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.svc-main-body {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #aaa;
+  max-width: 500px;
+}
+
+/* Progress */
+.svc-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.svc-counter {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.svc-total {
+  color: #444;
+}
+
+.svc-progress-track {
+  width: 180px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.svc-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 14.28%;           /* 1/7 initially */
+  background: var(--color-marigold);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Nav dots */
+.svc-nav-dots {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.svc-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.svc-dot.active {
+  background: var(--color-marigold);
+  transform: scale(1.5);
+}
+
+/* ════════════════════════════════
+   RIGHT PANEL – Stacked cards
+   ════════════════════════════════ */
+.svc-right-wrapper {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  width: 100%;
+  perspective: 2000px; /* Added for 3D card effects */
+}
+
+.svc-right {
+  display: flex;
   height: 100vh;
   transform-style: preserve-3d;
 }
 
-.service-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+/* Each card: horizontally stacked, full size */
+.svc-card {
+  width: 60vw;
+  flex: 0 0 60vw;
   height: 100vh;
-  display: flex;
-  padding: 6rem 4rem;
-  background-color: transparent; /* so the canvas shows through */
-  backface-visibility: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  will-change: transform;
+  transform-style: preserve-3d; /* Added for 3D effects */
 }
 
-/* Initially hide all but first */
-.service-card:not(:first-child) {
-  opacity: 0;
+/* Image half */
+.svc-card-img-wrap {
+  position: relative;
+  overflow: hidden;
 }
 
-.service-left {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2rem;
+.svc-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.svc-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
-.service-left > * {
-  pointer-events: auto;
-}
-
-.whitespace-pre-line {
-  white-space: pre-line;
-}
-
-.service-desc {
-  font-size: 1.25rem;
-  color: var(--color-white-smoke);
-  max-width: 400px;
-  line-height: 1.4;
-}
-
-.service-cta {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--color-marigold);
-  margin-top: 1rem;
-  display: inline-block;
-}
-
-.service-right {
-  width: 50%;
+/* Text half */
+.svc-card-body {
   position: relative;
-  /* 3D objects go here in the global canvas */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 0 8% 0 9%;
+  background: var(--color-piano-black);
+  overflow: hidden;
 }
 
-@media (max-width: 768px) {
-  .service-card {
-    flex-direction: column;
-    padding: 6rem 2rem 2rem 2rem;
+/* Corner accents */
+.svc-card-body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 48px; height: 48px;
+  border-top: 1px solid rgba(247, 188, 8, 0.2);
+  border-left: 1px solid rgba(247, 188, 8, 0.2);
+  pointer-events: none;
+}
+.svc-card-body::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 48px; height: 48px;
+  border-bottom: 1px solid rgba(247, 188, 8, 0.2);
+  border-right: 1px solid rgba(247, 188, 8, 0.2);
+  pointer-events: none;
+}
+
+.svc-card-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--color-marigold);
+  will-change: opacity, transform;
+}
+
+.svc-card-num {
+  font-size: 5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.04);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  position: absolute;
+  top: 2.2rem;
+  right: 8%;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.svc-card-title {
+  font-size: clamp(1.7rem, 2.4vw, 2.6rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  will-change: opacity, transform;
+}
+
+.svc-card-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #777;
+  max-width: 300px;
+  will-change: opacity, transform;
+}
+
+.svc-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  width: fit-content;
+  transition: color 0.3s ease, border-color 0.3s ease;
+  will-change: opacity, transform;
+}
+
+.svc-card-link:hover {
+  color: var(--color-marigold);
+  border-color: var(--color-marigold);
+}
+
+.svc-link-arrow {
+  transition: transform 0.3s ease;
+}
+.svc-card-link:hover .svc-link-arrow {
+  transform: translateX(5px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .services-sticky {
+    grid-template-columns: 1fr;
   }
-  .service-left {
-    width: 100%;
-    z-index: 10;
+  .svc-left {
+    display: none;
   }
-  .service-right {
-    width: 100%;
-    height: 50vh;
+  .svc-card {
+    width: 100vw;
+    flex: 0 0 100vw;
+    grid-template-columns: 1fr;
+    grid-template-rows: 45% 55%;
+  }
+  .svc-card-body {
+    padding: 2rem;
   }
 }

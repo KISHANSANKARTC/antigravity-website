@@ -5,20 +5,58 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- SEO Best Practices -->
-    <title>DMS | Creative Content Agency | UAE, KSA, Iraq, Qatar</title>
-    <meta name="description" content="Digital Marketing Squad is a premium creative content agency operating in UAE, KSA, Iraq, and Qatar. We do the storytelling for your brand with cinematic, high-contrast visual experiences." />
-    <meta name="keywords" content="Creative Agency, Content Creation, Video Production, Social Media Strategy, Branding, UAE, KSA, Qatar, Iraq" />
-    
-    <!-- Open Graph for Social Sharing -->
-    <meta property="og:title" content="DMS | Creative Content Agency" />
-    <meta property="og:description" content="We do the storytelling for your brand." />
+    <!-- Preconnect to third-party fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+
+    <!-- Geographic Meta Hints -->
+    <meta name="geo.region" content="AE-DU" />
+    <meta name="geo.placename" content="Dubai" />
+    <meta name="geo.position" content="25.2048;55.2708" />
+    <meta name="ICBM" content="25.2048, 55.2708" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.marcellis.com" />
+
+    <!-- Open Graph Tags -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.tdmsquad.com" />
+    <meta property="og:site_name" content="Marc Ellis" />
+    <meta property="og:image" content="https://www.marcellis.com/assets/og-image.jpg" />
+    <meta property="og:url" content="https://www.marcellis.com" />
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@MarcEllisGroup" />
+    <meta name="twitter:image" content="https://www.marcellis.com/assets/og-image.jpg" />
+
+    <!-- Performance: Defer JS is handled by Vite (type="module") -->
     
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Global Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Marc Ellis",
+      "url": "https://www.marcellis.com",
+      "logo": "https://www.marcellis.com/assets/marcellis-logo-white.png",
+      "sameAs": [
+        "https://www.linkedin.com/company/marc-ellis-group",
+        "https://twitter.com/MarcEllisGroup"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+971-4-1234567",
+        "contactType": "customer service",
+        "areaServed": ["AE", "SA", "QA", "IQ"],
+        "availableLanguage": ["English", "Arabic"]
+      }
+    }
+    </script>
   </body>
 </html>

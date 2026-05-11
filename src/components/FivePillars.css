@@ -1,0 +1,99 @@
+.pillars-container {
+  margin-top: 6rem;
+  perspective: 2000px;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.pillar-card {
+  position: relative;
+  height: 400px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.pillar-inner {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.pillar-card:hover .pillar-inner {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-marigold);
+}
+
+.pillar-number {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  font-size: 4rem;
+  font-weight: 950;
+  color: rgba(255, 255, 255, 0.04);
+  transform: translateZ(40px);
+}
+
+.pillar-icon {
+  font-size: 3rem;
+  margin-bottom: auto;
+  transform: translateZ(60px);
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 950;
+  color: #fff;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: translateZ(50px);
+}
+
+.pillar-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #aaa;
+  transform: translateZ(30px);
+}
+
+.pillar-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(247, 188, 8, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.pillar-card:hover .pillar-glow {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .pillar-card {
+    height: 350px;
+  }
+}

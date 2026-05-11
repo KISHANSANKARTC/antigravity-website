@@ -1,0 +1,40 @@
+.hologram-section {
+  width: 100%;
+  height: 100vh;
+  margin-top: 0;
+  background-color: transparent;
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.hologram-canvas-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hologram-ui-overlay {
+  position: absolute;
+  top: 4rem;
+  left: 4rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hologram-data-line {
+  color: #00f2ff; /* Matching the new blue hologram */
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+  border-left: 1px solid #00f2ff;
+  padding-left: 1rem;
+}
+
+@media (max-width: 768px) {
+  .hologram-ui-overlay {
+    top: 2rem;
+    left: 2rem;
+  }
+}

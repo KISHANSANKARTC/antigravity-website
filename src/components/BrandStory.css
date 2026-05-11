@@ -1,0 +1,116 @@
+.brand-story-section {
+  padding: 6rem 4rem;
+  background-color: transparent;
+  min-height: 120vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-story-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.brand-story-3d-wrapper {
+  position: relative;
+  height: 80vh;
+  perspective: 2000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-map-3d {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5));
+}
+
+/* ── Floating Labels ── */
+.map-label {
+  position: absolute;
+  padding: 0.6rem 1.2rem;
+  background: rgba(247, 188, 8, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(247, 188, 8, 0.3);
+  color: var(--color-marigold);
+  font-size: 0.7rem;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  animation: mapLabelFloat 4s ease-in-out infinite;
+}
+
+.label-uae { top: 40%; right: 25%; animation-delay: 0s; }
+.label-ksa { top: 35%; left: 30%; animation-delay: 1s; }
+.label-qatar { top: 55%; right: 40%; animation-delay: 2s; }
+
+@keyframes mapLabelFloat {
+  0%, 100% { transform: translateY(0) rotateX(20deg); }
+  50% { transform: translateY(-15px) rotateX(10deg); }
+}
+
+.brand-story-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.story-text-primary {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #fff;
+}
+
+.story-divider {
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-marigold);
+}
+
+.story-text-secondary {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.location-highlight {
+  color: var(--color-marigold);
+  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .brand-story-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .brand-story-3d-wrapper {
+    height: 50vh;
+  }
+  .story-divider {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-story-section {
+    padding: 6rem 2rem;
+  }
+  .story-text-primary {
+    font-size: 1.8rem;
+  }
+}

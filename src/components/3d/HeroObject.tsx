@@ -75,7 +75,7 @@ const HeroObject: React.FC<{ scrollY: number }> = ({ scrollY }) => {
         <Center position={[0, 0, -2]}>
           <Text3D
             font="/fonts/helvetiker_bold.typeface.json"
-            size={viewport.width > 10 ? 2 : 1}
+            size={viewport.width > 10 ? 1.2 : 0.6}
             height={0.2}
             curveSegments={12}
             bevelEnabled
@@ -84,8 +84,8 @@ const HeroObject: React.FC<{ scrollY: number }> = ({ scrollY }) => {
             bevelOffset={0}
             bevelSegments={5}
           >
-            DMS
-            <meshStandardMaterial color="#333" metalness={0.8} roughness={0.2} />
+            MARC ELLIS
+            <meshStandardMaterial color="#ffffff" metalness={0.9} roughness={0.1} />
           </Text3D>
         </Center>
       </Float>

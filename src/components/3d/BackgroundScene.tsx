@@ -4,8 +4,10 @@ import { Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import Particles from './Particles';
 import MorphingGrid from './MorphingGrid';
-import HeroObject from './HeroObject';
-import HeroLogo from './HeroLogo';
+
+import RobotHero from './RobotHero';
+import HologramModel from './HologramModel';
+import MapSection from './MapSection';
 
 const BackgroundScene: React.FC<{ scrollY: number }> = ({ scrollY }) => {
   const { mouse, viewport } = useThree();
@@ -13,23 +15,24 @@ const BackgroundScene: React.FC<{ scrollY: number }> = ({ scrollY }) => {
 
   useFrame((state) => {
     if (!groupRef.current) return;
-    const targetX = (mouse.x * viewport.width) / 10;
-    const targetY = (mouse.y * viewport.height) / 10;
+    const targetX = (mouse.x * viewport.width) / 20;
+    const targetY = (mouse.y * viewport.height) / 20;
     groupRef.current.position.x += (targetX - groupRef.current.position.x) * 0.05;
     groupRef.current.position.y += (targetY - groupRef.current.position.y) * 0.05;
   });
 
   return (
     <>
-      <color attach="background" args={['#191919']} />
+      <color attach="background" args={['#000000']} />
       <ambientLight intensity={0.5} />
-      <directionalLight position={[10, 10, 5]} intensity={2} color="#f7bc08" />
-      <Environment preset="city" />
+      <directionalLight position={[10, 10, 5]} intensity={2} color="#ffffff" />
+      <Environment preset="studio" />
 
       <group ref={groupRef}>
-        <Particles scrollY={scrollY} />
-        <MorphingGrid scrollY={scrollY} />
-        <HeroLogo scrollY={scrollY} />
+        <React.Suspense fallback={null}>
+          <Particles count={500} />
+          <RobotHero scrollY={scrollY} />
+        </React.Suspense>
       </group>
     </>
   );

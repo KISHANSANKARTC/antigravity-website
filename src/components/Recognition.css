@@ -1,0 +1,109 @@
+.recognition-section {
+  padding: 5rem 0; /* Reduced unwanted space */
+  background: var(--color-piano-black);
+}
+
+.recognition-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.rec-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.rec-text-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.rec-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 950;
+  line-height: 0.95;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.rec-body {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #aaa;
+  margin-bottom: 3rem;
+}
+
+.rec-image-column {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: 100%;
+  min-height: 500px;
+  perspective: 1200px; /* Added perspective for 3D */
+}
+
+.rec-img-main {
+  width: 85%;
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform-style: preserve-3d;
+  animation: float-main 10s ease-in-out infinite;
+}
+
+.rec-img-main img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rec-img-secondary {
+  position: absolute;
+  left: -20px;
+  bottom: 40px;
+  width: 55%;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 3;
+  transform-style: preserve-3d;
+  animation: float-secondary 8s ease-in-out infinite;
+}
+
+.rec-img-secondary img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes float-main {
+  0% { transform: translateY(0) rotateX(0) rotateY(0); }
+  25% { transform: translateY(-10px) rotateX(2deg) rotateY(-2deg); }
+  50% { transform: translateY(0) rotateX(0) rotateY(0); }
+  75% { transform: translateY(10px) rotateX(-2deg) rotateY(2deg); }
+  100% { transform: translateY(0) rotateX(0) rotateY(0); }
+}
+
+@keyframes float-secondary {
+  0% { transform: translateY(0) rotateX(0) rotateY(0); z-index: 3; }
+  50% { transform: translateY(-15px) rotateX(4deg) rotateY(4deg); z-index: 3; }
+  100% { transform: translateY(0) rotateX(0) rotateY(0); z-index: 3; }
+}
+
+@media (max-width: 991px) {
+  .rec-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .rec-image-column {
+    margin-top: 3rem;
+    min-height: 400px;
+  }
+}

@@ -1,111 +1,197 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionEyebrow from './SectionEyebrow';
 import './Services.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 const servicesData = [
-  {
-    id: "01",
-    title: "SOCIAL\nMEDIA\nSTRATEGY.",
-    desc: "We craft content that moves culture forward.",
-    shapeType: "cube"
-  },
-  {
-    id: "02",
-    title: "VIDEO\nPRODUCTION.",
-    desc: "Cinematic storytelling for the modern brand.",
-    shapeType: "reel"
-  },
-  {
-    id: "03",
-    title: "PHOTO\nSHOOT.",
-    desc: "Editorial excellence and high-contrast imagery.",
-    shapeType: "prism"
-  },
-  {
-    id: "04",
-    title: "BRANDING\n& CGI.",
-    desc: "Immersive identities and digital realities.",
-    shapeType: "cgi"
-  }
+  { id: "01", title: "Recruitment Solutions",   link: "/services/recruitment",     desc: "Permanent and contract hiring through two engagement models — contingent and retained.", img: "/assets/images/DSC00742.JPG",       tag: "TALENT ACQUISITION" },
+  { id: "02", title: "HR as a Service · RPO",   link: "/services/rpo",             desc: "Marc Ellis acts as an extension of your recruitment team. Reducing time-to-hire by 55%.",  img: "/assets/images/DSC01220.jpg", tag: "EMBEDDED RECRUITMENT" },
+  { id: "03", title: "Outsourcing Solutions",   link: "/services/outsourcing",     desc: "Agile, compliant, scalable workforce solutions across the UAE, KSA and Qatar.",             img: "/assets/images/DSC01250.JPG",        tag: "WORKFORCE SCALE" },
+  { id: "04", title: "Executive Search",        link: "/services/executive-search",desc: "A retained, exclusive search process for senior leadership and board appointments.",        img: "/assets/images/DSC04065.JPG", tag: "C-SUITE & BOARD" },
+  { id: "05", title: "Managed Services",        link: "/services/managed-services",desc: "Adaptable staff augmentation and full-scope IT project delivery.",                          img: "/assets/images/DSC04081-8.JPG",      tag: "STAFF AUGMENTATION" },
+  { id: "06", title: "Training Academy",        link: "/services/training",        desc: "A hands-on academy with world-class trainers and certification bodies.",                     img: "/assets/images/DSC04094.JPG",         tag: "SKILLS DEVELOPMENT" },
+  { id: "07", title: "AI Agent Solutions",      link: "/services/ai-solutions",    desc: "Pioneers in applying AI to recruitment and operations. Anchored by Onyx.",                  img: "/assets/images/DSC04108.JPG",        tag: "FRONTIER TECH" },
 ];
 
+const N = servicesData.length;
+
 const Services: React.FC = () => {
-  const containerRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const containerRef  = useRef<HTMLDivElement>(null);
+  const rightPanelRef = useRef<HTMLDivElement>(null);
+  const counterRef    = useRef<HTMLSpanElement>(null);
+  const progressRef   = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
-    
-    // We create a ScrollTrigger that pins the container
-    // and animates the cards sequentially.
+    const container = containerRef.current;
+    const rightPanel = rightPanelRef.current;
+    if (!container || !rightPanel) return;
+
+    // Use a single ScrollTrigger to pin the section and translate the right panel
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: containerRef.current,
+        trigger: container,
         start: "top top",
-        end: "+=400%", // 4 cards
+        end: () => `+=${window.innerWidth * N}`, 
+        scrub: 0.5,
         pin: true,
-        scrub: 1,
+        anticipatePin: 1,
+        snap: {
+          snapTo: 1 / (N - 1),
+          duration: { min: 0.2, max: 0.5 },
+          delay: 0.1,
+          ease: "power2.inOut"
+        },
+        invalidateOnRefresh: true,
       }
     });
 
-    cardsRef.current.forEach((card, i) => {
-      if (!card || i === 0) return; // Skip first card
-      
-      const prevCard = cardsRef.current[i - 1];
-      
-      // Page flip effect
-      tl.to(prevCard, {
-        rotateY: -90,
-        opacity: 0,
-        z: -500,
-        transformOrigin: "left center",
-        ease: "power2.inOut"
-      }, `label${i}`)
-      .fromTo(card, 
-        { rotateY: 90, opacity: 0, z: -500 },
-        { rotateY: 0, opacity: 1, z: 0, transformOrigin: "right center", ease: "power2.inOut" },
-        `label${i}`
+    // Animate the right panel horizontally
+    tl.to(rightPanel, {
+      x: () => -(rightPanel.scrollWidth - rightPanel.clientWidth),
+      ease: "none"
+    }, 0);
+
+    // Animate the progress bar
+    if (progressRef.current) {
+      tl.fromTo(progressRef.current, 
+        { width: `${(1 / N) * 100}%` },
+        { width: '100%', ease: "none" },
+        0
       );
-    });
+    }
 
-    // We dispatch custom events so the 3D scene knows which service is active
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: "top top",
-      end: "+=400%",
-      onUpdate: (self) => {
-        const index = Math.floor(self.progress * 4);
-        const clampedIndex = Math.min(3, Math.max(0, index));
-        window.dispatchEvent(new CustomEvent('serviceChange', { detail: clampedIndex }));
+    // Update nav dots and counter
+    tl.eventCallback("onUpdate", () => {
+      const progress = tl.progress();
+      const rawIndex = progress * N;
+      const currentIndex = Math.min(Math.floor(rawIndex), N - 1);
+
+      document.querySelectorAll('.services-sticky .svc-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentIndex);
+      });
+
+      if (counterRef.current) {
+        counterRef.current.innerText = `0${currentIndex + 1}`;
       }
     });
 
+    // 3D Stacking/Rotating effect for each card
+    const cards = gsap.utils.toArray<HTMLElement>('.svc-card');
+    cards.forEach((card, i) => {
+      // Rotation and entrance effect
+      tl.fromTo(card, 
+        { rotateY: 35, scale: 0.8, opacity: 0.3, transformPerspective: 1200 },
+        { 
+          rotateY: 0, 
+          scale: 1, 
+          opacity: 1,
+          duration: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: card,
+            containerAnimation: tl,
+            start: "left 90%",
+            end: "left 20%",
+            scrub: true,
+          }
+        }, 
+        0
+      );
+
+      // Exit effect
+      tl.to(card, {
+        rotateY: -35,
+        scale: 0.8,
+        opacity: 0.3,
+        ease: "none",
+        scrollTrigger: {
+          trigger: card,
+          containerAnimation: tl,
+          start: "right 80%",
+          end: "right 10%",
+          scrub: true,
+        }
+      }, 0);
+    });
+
+    // Parallax effect on card images
+    tl.to(".svc-card-img-wrap img", {
+      scale: 1.2,
+      x: "10%",
+      ease: "none"
+    }, 0);
+
+    return () => {
+      ScrollTrigger.getAll().forEach(t => {
+        if (t.vars.trigger === container) t.kill();
+      });
+    };
   }, []);
 
   return (
-    <section id="services" className="section services-section" ref={containerRef}>
-      <div className="services-container">
-        {servicesData.map((service, i) => (
-          <div 
-            className="service-card" 
-            key={service.id}
-            ref={el => cardsRef.current[i] = el}
-            style={{ zIndex: servicesData.length - i }}
-          >
-            <div className="service-left">
-              <div className="text-mono">[{service.id}/04]</div>
-              <h2 className="heading-large whitespace-pre-line">{service.title}</h2>
-              <p className="service-desc">{service.desc}</p>
-              <div className="service-cta hoverable">Explore ↗</div>
+    <div ref={containerRef} className="services-scroll-container" id="services">
+      <div className="services-sticky">
+
+        {/* ── Left panel: persistent info ── */}
+        <div className="svc-left">
+          <SectionEyebrow text="Services" large={true} />
+          <h2 className="svc-main-heading">
+            Seven services<br />across the talent<br />lifecycle.
+          </h2>
+          <p className="svc-main-body">
+            From a single senior hire to a fully outsourced delivery team.
+          </p>
+
+          <div className="svc-progress-wrap">
+            <div className="svc-counter">
+              <span ref={counterRef}>01</span>
+              <span className="svc-total"> / 0{N}</span>
             </div>
-            <div className="service-right">
-              {/* 3D objects are rendered in the global Canvas layer based on active service */}
+            <div className="svc-progress-track">
+              <div className="svc-progress-bar" ref={progressRef} />
             </div>
           </div>
-        ))}
+
+          <div className="svc-nav-dots">
+            {servicesData.map((_, i) => (
+              <div key={i} className={`svc-dot${i === 0 ? ' active' : ''}`} />
+            ))}
+          </div>
+        </div>
+
+        {/* ── Right panel: stacked horizontal cards ── */}
+        <div className="svc-right-wrapper">
+          <div className="svc-right" ref={rightPanelRef}>
+            {servicesData.map((svc) => (
+              <div key={svc.id} className="svc-card">
+                {/* Image half */}
+                <div className="svc-card-img-wrap">
+                  <img src={svc.img} alt={svc.title} />
+                  <div className="svc-card-img-overlay" />
+                </div>
+
+                {/* Text half */}
+                <div className="svc-card-body">
+                  <span className="svc-card-tag text-mono">{svc.tag}</span>
+                  <div className="svc-card-num text-mono">{svc.id}</div>
+                  <h3 className="svc-card-title">{svc.title}</h3>
+                  <p className="svc-card-desc">{svc.desc}</p>
+                  <Link to={svc.link} className="svc-card-link">
+                    <span>Explore Solution</span>
+                    <span className="svc-link-arrow">→</span>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
   );
 };
 

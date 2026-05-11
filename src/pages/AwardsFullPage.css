@@ -1,0 +1,90 @@
+/* ═══ AWARDS FULL PAGE ═════════════════════════════════════════════ */
+.awards-full-wrap { width:100%; color: var(--color-white-smoke); }
+
+.aw-hero {
+  min-height: 80vh;
+  display: flex; align-items: center;
+  padding: 160px 80px 80px;
+  position: relative; overflow: hidden;
+}
+
+.aw-hero-bg { position: absolute; inset:0; pointer-events:none; }
+
+.aw-orb { position:absolute; border-radius:50%; filter:blur(80px); }
+.aw-orb-1 { width:500px;height:500px; background:radial-gradient(circle,rgba(247,188,8,0.1),transparent 70%); top:-80px;right:-80px; animation:awOrb1 14s ease-in-out infinite; }
+.aw-orb-2 { width:350px;height:350px; background:radial-gradient(circle,rgba(247,188,8,0.06),transparent 70%); bottom:0;left:10%; animation:awOrb2 18s ease-in-out infinite; }
+@keyframes awOrb1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+@keyframes awOrb2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-20px)} }
+
+.aw-trophy-float {
+  position:absolute; font-size:1.5rem; bottom:20%;
+  opacity:0.06; animation:awTrophyFloat linear infinite;
+  animation-duration: 8s;
+}
+@keyframes awTrophyFloat { 0%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-30px) rotate(10deg)} 100%{transform:translateY(0) rotate(0deg)} }
+
+.aw-eyebrow { font-size:0.7rem; letter-spacing:0.2em; color:var(--color-marigold); opacity:0.7; display:block; margin-bottom:1rem; }
+
+.aw-hero-content { position:relative; z-index:2; max-width:800px; }
+
+.aw-hero-title {
+  font-size: clamp(4rem,12vw,8rem);
+  font-weight:800; line-height:0.9; letter-spacing:-0.03em;
+  color: var(--color-marigold); opacity:0; margin:0.5rem 0 1.5rem;
+}
+
+.aw-hero-sub { font-size:1.15rem; line-height:1.7; opacity:0; color:rgba(255,255,255,0.55); max-width:550px; }
+
+/* Quote */
+.aw-philosophy { background:rgba(247,188,8,0.03); border-top:1px solid rgba(247,188,8,0.08); border-bottom:1px solid rgba(247,188,8,0.08); }
+.aw-big-quote { font-size:clamp(1.1rem,2.5vw,1.6rem); line-height:1.6; font-style:italic; color:rgba(255,255,255,0.75); border-left:3px solid var(--color-marigold); padding-left:2rem; margin:0; }
+.aw-quote-attr { font-size:0.65rem; letter-spacing:0.18em; color:var(--color-marigold); opacity:0.6; margin-top:1.5rem; }
+
+/* Awards List */
+.aw-container { max-width:1100px; margin:0 auto; padding:0 80px; }
+.aw-section { padding:100px 0; }
+.aw-section-title { font-size:clamp(2rem,4vw,3.5rem); font-weight:800; letter-spacing:-0.03em; margin:1rem 0 3rem; }
+
+.aw-awards-list { display:flex; flex-direction:column; }
+.aw-award-row {
+  display:grid; grid-template-columns:240px 1fr 60px;
+  align-items:center; gap:2rem;
+  padding:2.5rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  opacity:0; transform:translateX(-30px);
+  transition:background 0.3s;
+}
+.aw-award-row:first-child { border-top:1px solid rgba(255,255,255,0.06); }
+.aw-award-row:hover { background:rgba(255,255,255,0.02); }
+
+.aw-award-left { display:flex; flex-direction:column; gap:0.5rem; }
+.aw-award-year { font-size:0.65rem; letter-spacing:0.15em; opacity:0.35; }
+.aw-award-badge { font-size:0.75rem; color:var(--color-marigold); }
+
+.aw-award-title { font-size:1.25rem; font-weight:700; margin-bottom:0.5rem; }
+.aw-award-quote { font-size:0.88rem; line-height:1.65; opacity:0.5; font-style:italic; margin-top:0.5rem; }
+
+.aw-award-icon { font-size:1.8rem; text-align:right; }
+
+/* Stats */
+.aw-stats-section { border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); padding:60px 0; }
+.aw-stats-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:2rem; }
+.aw-stat { display:flex; flex-direction:column; gap:0.4rem; }
+.aw-stat-num { font-size:clamp(2.5rem,5vw,4.5rem); font-weight:800; color:var(--color-marigold); letter-spacing:-0.03em; line-height:1; }
+.aw-stat-label { font-size:0.65rem; letter-spacing:0.12em; opacity:0.35; text-transform:uppercase; }
+
+/* CTA */
+.aw-cta-section { padding:80px 0 140px; text-align:center; }
+.aw-cta-title { font-size:clamp(1.8rem,4vw,3rem); font-weight:800; margin-bottom:2.5rem; }
+.aw-cta-btn { display:inline-flex; align-items:center; font-family:var(--font-mono); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:#000; background:var(--color-marigold); padding:16px 40px; border-radius:60px; text-decoration:none; font-weight:700; transition:all 0.35s ease; }
+.aw-cta-btn:hover { transform:scale(1.06); box-shadow:0 0 50px rgba(247,188,8,0.4); }
+
+.reveal { opacity:0; transform:translateY(30px); }
+.marigold-text { color:var(--color-marigold); }
+
+@media(max-width:768px) {
+  .aw-hero { padding:120px 24px 60px; }
+  .aw-container { padding:0 24px; }
+  .aw-award-row { grid-template-columns:1fr; }
+  .aw-stats-row { flex-direction:column; }
+}
